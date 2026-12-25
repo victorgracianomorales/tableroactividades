@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tablero de tareas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Tablero de tareas</h1>
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="todo">
+      <h2>Por hacer</h2>
+      <div class="task-list" id="todo"></div>
+    </section>
+
+    <section class="column" data-status="in-progress">
+      <h2>En progreso</h2>
+      <div class="task-list" id="in-progress"></div>
+    </section>
+
+    <section class="column" data-status="done">
+      <h2>Completado</h2>
+      <div class="task-list" id="done"></div>
+    </section>
+  </main>
+
+  <!-- Botón modo noche -->
+  <button type="button" id="theme-toggle-btn" aria-label="Activar modo noche" title="Activar modo noche">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+  <!-- Botón de agregado de tareas -->
+  <button type="button" id="add-task-btn" aria-label="Agregar tarea" title="Agregar tarea">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+
+  <!-- Notificación -->
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Modal de confirmación para eliminar -->
+  <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal-card">
+      <h3 id="confirm-title">Eliminar tarea</h3>
+      <p id="confirm-message">¿Seguro que deseas eliminar esta tarea?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-delete-btn" class="btn-secondary">Cancelar</button>
+        <button type="button" id="confirm-delete-btn" class="btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
